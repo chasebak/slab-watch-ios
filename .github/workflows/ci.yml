@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rules:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+  app:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: >
+          xcodebuild build-for-testing -project SlabWatch.xcodeproj -scheme SlabWatch
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
